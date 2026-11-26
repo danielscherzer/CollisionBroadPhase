@@ -8,7 +8,7 @@ using Zenseless.Patterns;
 
 namespace Example.UI;
 
-internal class UiPropertyGrid : Disposable, Drawable, IRectangleShape
+internal class UiPropertyGrid : Disposable, IDrawable, IRectangleShape
 {
 	public UiPropertyGrid(Vector2f position, Font font, IStyle style)
 	{
@@ -20,7 +20,7 @@ internal class UiPropertyGrid : Disposable, Drawable, IRectangleShape
 			OutlineThickness = style.UiOutlineThickness,
 			Position = position,
 		};
-		textBlueprint = new Text("test", font)
+		textBlueprint = new Text(font, "test")
 		{
 			FillColor = style.Text,
 			LineSpacing = style.UiLineSpacing,
@@ -65,7 +65,7 @@ internal class UiPropertyGrid : Disposable, Drawable, IRectangleShape
 		}
 	}
 
-	public void Draw(RenderTarget target, RenderStates states)
+	public void Draw(IRenderTarget target, RenderStates states)
 	{
 		Update();
 		target.Draw(background, states);
@@ -98,7 +98,9 @@ internal class UiPropertyGrid : Disposable, Drawable, IRectangleShape
 
 	private void ExpandBackground(FloatRect bounds)
 	{
-		bounds.Width += 2f * border;
+		var size = bounds.Size;
+		size.X += 2f * border;
+		bounds.Size = size;
 		var combi = Combine(new FloatRect(background.Position, background.Size), bounds);
 		//background.Position = new Vector2f(combi.Left, combi.Top); //only size should grow
 		background.Size = new Vector2f(combi.Width, combi.Height);
@@ -110,7 +112,7 @@ internal class UiPropertyGrid : Disposable, Drawable, IRectangleShape
 		var top = Math.Min(a.Top, b.Top);
 		var right = Math.Max(a.Left + a.Width, b.Left + b.Width);
 		var bottom = Math.Max(a.Top + a.Height, b.Top + b.Height);
-		return new FloatRect(left, top, right - left, bottom - top);
+		return new FloatRect(new Vector2f(left, top), new Vector2f(right - left, bottom - top));
 	}
 
 	private void Update()
@@ -124,7 +126,7 @@ internal class UiPropertyGrid : Disposable, Drawable, IRectangleShape
 
 	public bool ChangeValueAt(int x, int y, bool invert)
 	{
-		if (!background.GetGlobalBounds().Contains(x, y)) return false;
+		if (!background.GetGlobalBounds().Contains(new Vector2i(x, y))) return false;
 		(PropertyInfo property, object instance) = GetClickedProperty(x, y); // do this first because value change could call this.Dispose()
 		if (property is null) return false;
 		var value = property.GetValue(instance);
@@ -169,7 +171,7 @@ internal class UiPropertyGrid : Disposable, Drawable, IRectangleShape
 		foreach (var (text, property, instance) in properties)
 		{
 			if (!property.CanWrite) continue;
-			if (text.GetGlobalBounds().Contains(x, y))
+			if (text.GetGlobalBounds().Contains(new Vector2i(x, y)))
 			{
 				var setMethod = property.GetSetMethod();
 				if (setMethod is null) continue;

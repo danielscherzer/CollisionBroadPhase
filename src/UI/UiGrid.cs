@@ -3,13 +3,13 @@ using SFML.System;
 
 namespace Example.UI;
 
-internal class UiGrid : Transformable, Drawable, IRectangleShape
+internal class UiGrid : Transformable, IDrawable, IRectangleShape
 {
 	public UiGrid(uint columns, uint rows, Vector2f position, Vector2f size, Color color, Font font)
 	{
 		Position = position;
 		Size = size;
-		var textBlueprint = new Text("", font) { FillColor = color };
+		var textBlueprint = new Text(font, "") { FillColor = color };
 		cellTexts = new Text[columns, rows];
 		vertices = new VertexArray(PrimitiveType.Lines);
 		var deltaX = new Vector2f(size.X / columns, 0f);
@@ -56,7 +56,7 @@ internal class UiGrid : Transformable, Drawable, IRectangleShape
 		}
 	}
 
-	public void Draw(RenderTarget target, RenderStates states)
+	public void Draw(IRenderTarget target, RenderStates states)
 	{
 		// apply the entity's transform -- combine it with the one that was passed by the caller
 		states.Transform *= Transform;

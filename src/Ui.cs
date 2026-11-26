@@ -23,7 +23,7 @@ internal class Ui : Disposable
 	{
 		foreach (var propGrid in propGrids)
 		{
-			if (propGrid.ChangeValueAt(e.X, e.Y, e.Button != Mouse.Button.Left)) return; //possible prop grid is removed -> so stop
+			if (propGrid.ChangeValueAt(e.Position.X, e.Position.Y, e.Button != Mouse.Button.Left)) return; //possible prop grid is removed -> so stop
 		}
 	}
 
@@ -91,8 +91,8 @@ internal class Ui : Disposable
 	private readonly Font font;
 	private readonly RenderWindow window;
 	private readonly IStyle style;
-	private readonly List<Drawable> drawables = new();
-	private readonly List<UiPropertyGrid> propGrids = new();
+	private readonly List<IDrawable> drawables = [];
+	private readonly List<UiPropertyGrid> propGrids = [];
 
 	private static string GetCellString<T>(IReadOnlyGrid<List<T>> grid, int column, int row)
 	{

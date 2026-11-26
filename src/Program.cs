@@ -13,13 +13,13 @@ internal static class Program
 {
 	private static void Main(string[] _)
 	{
-		var size = (uint)(VideoMode.DesktopMode.Height * 0.8f);
+		var size = (uint)(VideoMode.DesktopMode.Size.Y * 0.8f);
 		var gameWindow = new GameWindow(GameWindowSettings.Default, ImmediateMode.NativeWindowSettings)
 		{
 			IsVisible = false
 		};
 		// required before RenderWindow construction for OpenGL use
-		var window = new RenderWindow(new VideoMode(size, size), "Collision Grid");
+		var window = new RenderWindow(new VideoMode(new Vector2u(size, size)), "Collision Grid");
 
 		window.Closed += (_1, _2) => window.Close();
 		window.SetKeyRepeatEnabled(false);
@@ -51,7 +51,7 @@ internal static class Program
 		collisionDetection.OnUpdate += (_1, _2) => RecreateUi();
 
 		var view = new View(style);
-		window.Resized += (_1, a) => View.Resize((int)a.Width, (int)a.Height);
+		window.Resized += (_1, a) => View.Resize((int)a.Size.X, (int)a.Size.Y);
 		//window.Resized += (_1, a) => ui.Resize((int)a.Width, (int)a.Height);
 
 		bool drawUi = true;

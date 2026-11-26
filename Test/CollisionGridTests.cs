@@ -13,22 +13,22 @@ public class CollisionGridTests
 	[TestMethod]
 	public void CellCount0()
 	{
-		Assert.ThrowsException<ArgumentOutOfRangeException>(() => new CollisionGrid<GameObject>(-1, -1, 2, 2, 0, 1));
-		Assert.ThrowsException<ArgumentOutOfRangeException>(() => new CollisionGrid<GameObject>(-1, -1, 2, 2, 1, 0));
+		Assert.Throws<ArgumentOutOfRangeException>(() => new CollisionGrid<GameObject>(-1, -1, 2, 2, 0, 1));
+		Assert.Throws<ArgumentOutOfRangeException>(() => new CollisionGrid<GameObject>(-1, -1, 2, 2, 1, 0));
 	}
 
 	[TestMethod]
 	public void SizeNegative()
 	{
-		Assert.ThrowsException<ArgumentException>(() => new CollisionGrid<GameObject>(-1, -1, -2, 2, 1, 1));
-		Assert.ThrowsException<ArgumentException>(() => new CollisionGrid<GameObject>(-1, -1, 2, -2, 1, 1));
+		Assert.Throws<ArgumentException>(() => new CollisionGrid<GameObject>(-1, -1, -2, 2, 1, 1));
+		Assert.Throws<ArgumentException>(() => new CollisionGrid<GameObject>(-1, -1, 2, -2, 1, 1));
 	}
 
 	[TestMethod]
 	public void Size0()
 	{
-		Assert.ThrowsException<ArgumentException>(() => new CollisionGrid<GameObject>(-1, -1, 2, 0, 1, 1));
-		Assert.ThrowsException<ArgumentException>(() => new CollisionGrid<GameObject>(-1, -1, 0, 2, 1, 1));
+		Assert.Throws<ArgumentException>(() => new CollisionGrid<GameObject>(-1, -1, 2, 0, 1, 1));
+		Assert.Throws<ArgumentException>(() => new CollisionGrid<GameObject>(-1, -1, 0, 2, 1, 1));
 	}
 
 	[TestMethod]

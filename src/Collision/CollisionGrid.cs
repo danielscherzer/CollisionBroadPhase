@@ -29,7 +29,7 @@ public class CollisionGrid<TCollider> : ICollisionGrid<TCollider>, ICollisionMet
 		if (0 >= sizeX) throw new ArgumentException(nameof(sizeX));
 		if (0 >= sizeY) throw new ArgumentException(nameof(sizeY));
 		CellSize = new Vector2(sizeX / cellCountX, sizeY / cellCountY);
-		_cells.ForEach(() => new List<TCollider>());
+		_cells.ForEach(() => []);
 	}
 
 	public void Add(TCollider collider)

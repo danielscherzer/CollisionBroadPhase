@@ -4,7 +4,7 @@ using System;
 
 namespace Example.UI;
 
-internal class PullUiGrid : Transformable, Drawable, IRectangleShape
+internal class PullUiGrid : Transformable, IDrawable, IRectangleShape
 {
 	private readonly UiGrid uiGrid;
 	private readonly Func<int, int, string> getCellString;
@@ -17,7 +17,7 @@ internal class PullUiGrid : Transformable, Drawable, IRectangleShape
 
 	public Vector2f Size => uiGrid.Size;
 
-	public void Draw(RenderTarget target, RenderStates states)
+	public void Draw(IRenderTarget target, RenderStates states)
 	{
 		Update();
 		uiGrid.Draw(target, states);

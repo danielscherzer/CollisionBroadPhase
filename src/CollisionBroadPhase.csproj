@@ -11,10 +11,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="SFML.Graphics" Version="2.6.0" />
-    <PackageReference Include="Zenseless.OpenTK" Version="0.1.86" />
-    <PackageReference Include="Zenseless.Patterns" Version="0.6.35" />
-    <PackageReference Include="Zenseless.Spatial" Version="0.1.25" />
+    <PackageReference Include="SFML.Graphics" Version="3.0.0" />
+    <PackageReference Include="Zenseless.OpenTK" Version="0.1.103" />
+    <PackageReference Include="Zenseless.Patterns" Version="0.6.40" />
+    <PackageReference Include="Zenseless.Spatial" Version="0.1.36" />
   </ItemGroup>
 
   <ItemGroup>
